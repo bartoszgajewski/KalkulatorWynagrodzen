@@ -7,7 +7,6 @@ namespace Konsolowa
     {
         static void Main(string[] args)
         {
-            Console.OutputEncoding = Encoding.UTF8;
 
             Wynagrodzenie u1 = new Wynagrodzenie();
             u1.KwotaBrutto = 6000m;
@@ -19,12 +18,16 @@ namespace Konsolowa
             u2.RodzajUmowy = "Umowa zlecenie";
             u2.Ulga = true;
 
-            WypiszDane(u1);
-            WypiszDane(u2);
+            WypiszDane(u1, 1);
+            WypiszDane(u2, 2);
         }
 
-        static void WypiszDane(Wynagrodzenie w)
+        static void WypiszDane(Wynagrodzenie w, int numer)
         {
+            Console.WriteLine($"================--WYNAGRODZENIE {numer}--===================");
+
+
+
             if (!w.CzyKwotaPoprawna())
             {
                 Console.WriteLine("Błąd: kwota brutto musi być większa od 0.");
@@ -32,15 +35,17 @@ namespace Konsolowa
                 return;
             }
 
+
+
             Console.WriteLine("Rodzaj umowy: " + w.RodzajUmowy);
 
             if (w.Ulga)
             {
-                Console.WriteLine("Ulga: z ulgą dla młodych");
+                Console.WriteLine("z ulgą dla młodych");
             }
             else
             {
-                Console.WriteLine("Ulga: bez ulgi");
+                Console.WriteLine("bez ulgi");
             }
 
             Console.WriteLine("Brutto: " + w.KwotaBrutto + " zł");
